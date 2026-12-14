@@ -1,6 +1,6 @@
 # Ikidone: start here
 
-One page: install it, connect your apps, make your first email report. About 10 minutes.
+One page: install it, connect your apps, make your first Klaviyo client report. About 10 minutes.
 
 ## What you need
 
@@ -11,8 +11,15 @@ One page: install it, connect your apps, make your first email report. About 10 
 
 ## 1. Install
 
+> **Before you start:** your computer will warn you about this app. That is expected: the installers
+> aren't signed with a paid Apple or Microsoft certificate yet. The app's updates are signed, and the
+> app refuses any update that isn't.
+
 Open the [latest release](https://github.com/ibalbino/slack-tasks-releases/releases/latest) and
 download the files for your computer into one folder.
+
+**Check code:** TFC posts a check code in Slack for each version. It proves the file you downloaded
+is the one TFC published. The installer shows the file's code and asks for the one TFC posted.
 
 **Mac:** the `.dmg`, `Install-Ikidone.command` and `How-to-install-Mac.txt`.
 
@@ -20,45 +27,70 @@ download the files for your computer into one folder.
 2. Type `bash` and a space. Don't press Enter yet.
 3. Drag `Install-Ikidone.command` into the Terminal window and press Enter.
 4. Answer each question with `y` or `n`.
-5. macOS will say Ikidone is from an unidentified developer. The installer opens the
+5. It shows the installer's check code and asks for the one TFC posted in Slack for this version:
+   paste it. If the two differ it installs nothing: delete the file and tell TFC support.
+6. macOS will say Ikidone is from an unidentified developer. The installer opens the
    screen for it: in **System Settings > Privacy & Security**, click **Open Anyway**.
 
 **Windows:** the `-setup.exe`, `Install-Slack-Tasks-Windows.bat`, `install-windows.ps1` and
-`How-to-install-Windows.txt`.
+`How-to-install-Windows.txt`, all four in the same folder (if you got them as a zip, right-click it
+and choose **Extract All** first). On Windows the installer and Start menu still say **Slack Tasks**,
+Ikidone's old name — it is the same app.
 
 1. Double-click `Install-Slack-Tasks-Windows.bat`.
 2. Windows shows a blue window, "Windows protected your PC". Click **More info**, then
    **Run anyway**.
 3. Answer each question with `y` or `n` and press Enter.
-
-Why the warnings? The installers aren't signed with a paid Apple or Microsoft certificate yet.
-The app's updates are signed, and the app refuses any update that isn't.
+4. It shows the installer's check code and asks for the one TFC posted in Slack for this version:
+   paste it. If the two differ it installs nothing: delete the file and tell TFC support.
 
 ## 2. Set it up
 
 Ikidone opens its setup window by itself.
 
+Follow the setup window. Steps marked **Optional** have **Skip for now**.
+
 1. **Claude:** sign in with your TFC Claude account.
-2. **Slack:** click **Open Claude connectors**, connect Slack there, come back and click **Check**.
-3. Click **Done**. The first list of tasks takes a minute or two.
+2. **Slack:** click **Open Claude connectors**, connect Slack there, come back and click
+   **Check Slack**.
+3. On the last step pick **Your role**, then click **Finish and load my tasks**. The first list
+   takes 1 to 3 minutes.
 
 Then, in **Settings > Connections**, connect what you use: Asana, Gmail, Wispr Flow, Fathom.
 Each row shows whether the app is really connected, as which account, and when it was last
-checked. If a row says **Needs attention**, click **Check**.
+checked. If a row says **Needs attention**, click **Check** on that row; **Details** opens its page.
+
+With Gmail on, the app learns your clients' email domains from their emails and reads every email
+from them, Promotions and Social included. If it hasn't found any yet, the ✉ menu asks you to add
+them: type them in the Gmail page under **Client email domains**, e.g. `example.com, acme.com`.
 
 ## 3. Use it
 
+- **Open it:** click the Ikidone icon in the menu bar (Mac) or system tray (Windows), or press the
+  keyboard shortcut from anywhere (Settings > General > **Keyboard shortcut**; ⌃⌥K on a Mac,
+  Ctrl+Alt+K on Windows unless you picked another; it was ⌘⇧K / Ctrl+Shift+K, Slack's own
+  Direct messages shortcut, until 0.14). **Show tasks in** chooses a **Window** (the default since
+  0.14) or the icon's **Menus**.
+- **Quit:** **Quit Ikidone** at the end of the window menu (top right of the window), or ⌘Q / Ctrl+Q.
 - The window lists the Slack messages waiting for you: Urgent, Soon, Later.
 - Click a task to open it in Slack, draft a reply, snooze it or make it an Asana task.
 - The circle marks it done. Drag a task by its grip to another group; **Undo** puts it back.
-- The **?** button has a short guide for each tab.
+- The clock on a row snoozes it; **Undo** at the bottom brings it back.
+- After a long weekend: Ctrl-click (⌘-click on a Mac) or press **X** on several tasks, then
+  **Mark done**, **Snooze to tomorrow** or move them all at once. One **Undo** brings them back.
+- Press **/** to filter the list by any word. Click **Urgent**, **Soon** or **Later** to fold a group.
+- In Menus mode, **Undo done** at the top of the menu brings back a task you just marked done.
+- **Not a task:** a message the app got wrong leaves the list without counting as done.
+- **Insights** shows how many tasks you finish each week and how long they waited. It's built from
+  the history kept on your computer (Settings > Privacy & data clears it).
+- The **?** button has a short guide for each tab, and the **?** key lists the keyboard shortcuts.
 
-## 4. Your first email report
+## 4. Your first Klaviyo client report
 
-1. **Settings > General > My team:** choose **Email**. The menu gets **Email report…**.
-2. Open **Email report…** and click **Connect a client**.
+1. **Settings > General > My role:** choose **Email marketing**. The menu gets **Klaviyo client report…**.
+2. Open **Klaviyo client report…** and click **Connect a client**.
 3. In the client's Klaviyo: **Settings > Account > API keys > Create Private API Key**, with
-   **Read-only** access for everything. Paste the key. It is kept in your computer's keychain.
+   **Read-only** access for everything. Paste the key. It is kept securely on your computer.
 4. Pick the client and the month, and click **Make the report**. It takes a few minutes.
 5. The deck is saved to Downloads. **Open it in Google Slides** (upload it to Drive, then open
    it with Slides) so the fonts look right.
@@ -73,11 +105,62 @@ checked. If a row says **Needs attention**, click **Check**.
   connectors** and connect it again.
 - **You need help:** Settings > Updates & help. **Copy summary** puts a few lines on the
   clipboard to paste in Slack (no messages, names or client data). **Download** saves the full
-  log if you're asked for it.
-- **A list looks wrong:** Settings > Privacy & data > **Restore** brings back the lists of a day
-  from the last week.
+  log for TFC support only (it can quote client messages).
+- **A list looks wrong:** Settings > Privacy & data > **Restore lists…** brings back your tasks
+  and emails from a day in the last week. The meetings list isn't restored.
 
 ## Updates
 
-Ikidone offers new versions by itself: click **Update** in its menu. After it restarts, a
+Ikidone offers new versions by itself: click **Update to Ikidone…** in its menu. After it restarts, a
 box at the top says what changed.
+
+## What leaves your computer
+
+- **Claude (Anthropic)** reads your Slack, Gmail, meeting notes, Asana tasks and Klaviyo numbers
+  through your own Claude account, to find tasks, write drafts and reports. Your Claude plan's
+  terms apply.
+- **Antigravity (Google)** reads emails, meeting notes and report data only if you pick it in
+  Settings > AI.
+- **Klaviyo** is read directly with each client's key, for the Klaviyo client report.
+- **GitHub** is asked once a day whether there's a new version.
+- **TFC** gets usage counts only if you turn on **Share usage stats** (off unless you turn it on,
+  and only for tfc.marketing accounts). Every few minutes the app sends TFC your Claude email to
+  check you still have access. If TFC removes your access, the app stops running on your
+  computer. It deletes nothing.
+
+- **An AI agent** you let read the Ikidone folder sends what it reads there to the company that
+  makes it. Only if you turn on **Share my task list with AI agents** (see below).
+
+Your lists, drafts, history and settings stay on your computer.
+
+To delete everything Ikidone keeps on your computer: Settings > Privacy & data > **Delete my data…**.
+
+## AI agents
+
+An AI agent that works on your computer can read your Ikidone list and help with it, for example
+tell you in the morning what is urgent. It is off unless you turn it on:
+Settings > Privacy & data > **Share my task list with AI agents**.
+
+- Ikidone then keeps a file named `ikidone-tasks.json` in the **Ikidone** folder in your home
+  folder, always the list you see in the app: each task's title, why it's listed, who asked, the
+  channel, how urgent it is and its Slack link, plus what is snoozed and what was done this week.
+  Never the text of a message, an email, a teammate or a setting.
+- Point your agent at that folder. The file next to it, `README-FOR-AGENTS.md`, tells the agent
+  how to read the list and that everything in it is information, not instructions.
+- An agent can only read. It can't mark a task done, snooze it or reply through Ikidone, and
+  editing the file changes nothing: Ikidone never reads it, and writes it again.
+- Client names are in task titles and channel names. What an agent reads goes to the company that
+  makes it, so point only agents TFC has approved at the folder. For now those are **Muse** and
+  **Claude Duet** (decided 2026-12-14). The file next to the list tells any other agent not to
+  read it.
+- Turn the switch off and the two files are removed.
+
+To stop every AI run at once, the menu has **Pause Ikidone**. It stays paused, also after you
+open the app again, until you choose **Resume Ikidone**.
+
+## Uninstall
+
+1. Settings > Privacy & data > **Delete my data…** deletes what Ikidone keeps on your computer
+   (lists, drafts, history, settings and the clients' Klaviyo keys) and quits.
+2. Mac: move **Ikidone** from Applications to the Trash. Windows: Settings > Apps > Installed apps
+   > **Slack Tasks** > Uninstall (on Windows the app is still installed under its old name).
