@@ -128,8 +128,9 @@ box at the top says what changed.
   check you still have access. If TFC removes your access, the app stops running on your
   computer. It deletes nothing.
 
-- **An AI agent** you let read the Ikidone folder sends what it reads there to the company that
-  makes it. Only if you turn on **Share my task list with AI agents** (see below).
+- **An AI agent** you let read your task list sends what it reads to the company that makes it.
+  Only if you turn on **Share my task list with AI agents** or **Let AI agents connect to my task
+  list** (see below).
 
 Your lists, drafts, history and settings stay on your computer.
 
@@ -150,10 +151,36 @@ Settings > Privacy & data > **Share my task list with AI agents**.
 - An agent can only read. It can't mark a task done, snooze it or reply through Ikidone, and
   editing the file changes nothing: Ikidone never reads it, and writes it again.
 - Client names are in task titles and channel names. What an agent reads goes to the company that
-  makes it, so point only agents TFC has approved at the folder. For now those are **Muse** and
-  **Claude Duet** (decided 2026-12-14). The file next to the list tells any other agent not to
-  read it.
+  makes it, so point only agents TFC has approved at the folder. For now those are **Claude
+  Code**, **Claude Desktop**, **Claude Duet** and **Muse** (decided 2026-12-20). The file next to
+  the list tells any other agent not to read it.
 - Turn the switch off and the two files are removed.
+
+Claude Code and Claude Desktop can also ask Ikidone for the same list directly (Ikidone is an MCP
+server for them). This has its own switch, also off unless you turn it on:
+Settings > Privacy & data > **Let AI agents connect to my task list**.
+
+- Click **Connect Claude**. Ikidone adds itself to Claude Code and to Claude Desktop, the ones on
+  your computer, and says how each went. Nothing else in their settings changes, and the Claude
+  Desktop file as it was is kept next to it (`claude_desktop_config.json.before-ikidone`).
+- Open a new Claude Code session. Quit Claude Desktop and open it again.
+- To undo it in Claude Code: `claude mcp remove --scope user ikidone`. In Claude Desktop: Settings >
+  Developer > Edit Config, and take out the `ikidone` part. Turning the switch off is enough to
+  stop both from reading your list.
+- Then ask, for example, "What's urgent in Ikidone?". Claude can't change a task or refresh the list.
+- While the switch is off or Ikidone is paused, Claude gets no task, only the reason.
+
+Claude can also propose to mark a task done or to snooze it, with a third switch that shows when the
+second is on: **Let AI agents propose changes**.
+
+- You get a notification, and the proposal shows at the top of the Ikidone window: the task, why
+  Claude proposes it, and what happens. Click **Approve** or **Dismiss**. Nothing changes before that,
+  nothing is sent to Slack (not even a ✅), and Undo works as always.
+- The box "Written by an AI agent" holds Claude's own words. A message Claude read may have misled
+  it, so check the task before you approve.
+- At most 5 proposals wait at once. One nobody answers in a day goes away, and so do all of them when
+  you turn the switch off or pause Ikidone.
+- It needs the Ikidone window (Settings > General), not the menus.
 
 To stop every AI run at once, the menu has **Pause Ikidone**. It stays paused, also after you
 open the app again, until you choose **Resume Ikidone**.
