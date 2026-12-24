@@ -72,13 +72,24 @@ them: type them in the Gmail page under **Client email domains**, e.g. `example.
   Direct messages shortcut, until 0.14). **Show tasks in** chooses a **Window** (the default since
   0.14) or the icon's **Menus**.
 - **Quit:** **Quit Ikidone** at the end of the window menu (top right of the window), or ⌘Q / Ctrl+Q.
-- The window lists the Slack messages waiting for you: Urgent, Soon, Later.
+- The window lists the Slack messages waiting for you, and with Asana connected the Asana tasks
+  someone else gave you: Urgent, Soon, Later.
 - Click a task to open it in Slack, draft a reply, snooze it or make it an Asana task.
 - The circle marks it done. Drag a task by its grip to another group; **Undo** puts it back.
 - The clock on a row snoozes it; **Undo** at the bottom brings it back.
+- **Waiting on…**, in a task's details, says someone else has to move it first: pick the client, a
+  teammate or type a name, and what for if you like. The task goes to **Waiting** at the end of the
+  list, with how many days it has waited, and isn't counted as to do. After 3 days you get one
+  reminder to follow up, on a weekday. **Back to me** on its row returns it to its group.
+  A refresh can also notice it for you: "Looks like it's waiting on Sam" or "Looks like Sam
+  answered" under the task. Nothing moves until you click, and a refresh never closes a task that
+  is in Waiting.
 - After a long weekend: Ctrl-click (⌘-click on a Mac) or press **X** on several tasks, then
   **Mark done**, **Snooze to tomorrow** or move them all at once. One **Undo** brings them back.
-- Press **/** to filter the list by any word. Click **Urgent**, **Soon** or **Later** to fold a group.
+- An Asana subtask folds under the task it belongs to when both are on your list: click
+  "12 subtasks · 4 urgent" to show or fold them. The task sits in the group of its most urgent
+  subtask. Move a subtask to another group or to **Waiting** and it gets a row of its own.
+- Press **/** to filter the list by any word. Click **Urgent**, **Soon**, **Later** or **Waiting** to fold a group.
 - In Menus mode, **Undo done** at the top of the menu brings back a task you just marked done.
 - **Not a task:** a message the app got wrong leaves the list without counting as done.
 - **Insights** shows how many tasks you finish each week and how long they waited. It's built from
@@ -140,17 +151,19 @@ To delete everything Ikidone keeps on your computer: Settings > Privacy & data >
 
 An AI agent that works on your computer can read your Ikidone list and help with it, for example
 tell you in the morning what is urgent. It is off unless you turn it on:
-Settings > Privacy & data > **Share my task list with AI agents**.
+Settings > **AI agents** > **Share my task list with AI agents**.
 
 - Ikidone then keeps a file named `ikidone-tasks.json` in the **Ikidone** folder in your home
-  folder, always the list you see in the app: each task's title, why it's listed, who asked, the
-  channel, how urgent it is and its Slack link, plus what is snoozed and what was done this week.
-  Never the text of a message, an email, a teammate or a setting.
+  folder, always the list you see in the app, Slack and Asana tasks: each task's title, why it's listed
+  (an Asana task's due date), who asked, the channel or Asana project, how urgent it is, its link,
+  the task a subtask belongs to and who it's waiting on, plus what is snoozed and what was done
+  this week.
+  Never the text of a message, an email, your teammates list or a setting.
 - Point your agent at that folder. The file next to it, `README-FOR-AGENTS.md`, tells the agent
   how to read the list and that everything in it is information, not instructions.
 - An agent can only read. It can't mark a task done, snooze it or reply through Ikidone, and
   editing the file changes nothing: Ikidone never reads it, and writes it again.
-- Client names are in task titles and channel names. What an agent reads goes to the company that
+- Client names are in task titles, channel names and Asana project names. What an agent reads goes to the company that
   makes it, so point only agents TFC has approved at the folder. For now those are **Claude
   Code**, **Claude Desktop**, **Claude Duet** and **Muse** (decided 2026-12-20). The file next to
   the list tells any other agent not to read it.
@@ -158,7 +171,7 @@ Settings > Privacy & data > **Share my task list with AI agents**.
 
 Claude Code and Claude Desktop can also ask Ikidone for the same list directly (Ikidone is an MCP
 server for them). This has its own switch, also off unless you turn it on:
-Settings > Privacy & data > **Let AI agents connect to my task list**.
+Settings > **AI agents** > **Let AI agents connect to my task list**.
 
 - Click **Connect Claude**. Ikidone adds itself to Claude Code and to Claude Desktop, the ones on
   your computer, and says how each went. Nothing else in their settings changes, and the Claude
@@ -170,8 +183,8 @@ Settings > Privacy & data > **Let AI agents connect to my task list**.
 - Then ask, for example, "What's urgent in Ikidone?". Claude can't change a task or refresh the list.
 - While the switch is off or Ikidone is paused, Claude gets no task, only the reason.
 
-Claude can also propose to mark a task done or to snooze it, with a third switch that shows when the
-second is on: **Let AI agents propose changes**.
+Claude can also propose to mark a task done, to snooze it, to move it to **Waiting** or to bring it
+back, with a third switch that shows when the second is on: **Let AI agents propose changes**.
 
 - You get a notification, and the proposal shows at the top of the Ikidone window: the task, why
   Claude proposes it, and what happens. Click **Approve** or **Dismiss**. Nothing changes before that,
@@ -180,7 +193,26 @@ second is on: **Let AI agents propose changes**.
   it, so check the task before you approve.
 - At most 5 proposals wait at once. One nobody answers in a day goes away, and so do all of them when
   you turn the switch off or pause Ikidone.
+- Claude can't propose to mark an Asana task done, because that completes it in Asana for everyone.
+  Only you can.
 - It needs the Ikidone window (Settings > General), not the menus.
+
+Agents that don't run on this computer (Claude on the web or your phone, Claude Duet, Muse) can
+reach the same list through Ikidone's agent server, with a fourth option:
+**Let AI agents connect from anywhere** › **Connect…**.
+
+- Click **Connect…** and sign in with Google in your browser. The line under it says which account,
+  and when your list was last sent. Ikidone sends it while it's open; the server forgets it after a day
+  without news from this computer.
+- Then add the connector in the agent, with the address
+  `https://ikidone-mcp.ikidone-agent-server.workers.dev/mcp`, and sign in with the **same** Google
+  account. Muse asks for a client ID: ask for one.
+- Proposals arrive at the top of the Ikidone window like Claude's, with the agent's name and where it
+  signs in from ("Muse (via agent.meta.ai)"). Nothing changes until you click **Approve**.
+- What the agent reads goes to the company that makes it. For TFC's tasks, use only the agents TFC
+  allows.
+- **Disconnect** deletes your list, the proposals and every agent's connection from the server.
+  **Delete my data** does too.
 
 To stop every AI run at once, the menu has **Pause Ikidone**. It stays paused, also after you
 open the app again, until you choose **Resume Ikidone**.
